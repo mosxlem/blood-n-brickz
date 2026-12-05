@@ -1,0 +1,36 @@
+{
+  "name": "Blood N Brickz",
+  "short_name": "BloodNBrickz",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "description": "An open-world crime game: drive, shoot and run the streets.",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#2a1450",
+  "theme_color": "#2a1450",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
