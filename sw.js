@@ -1,8 +1,8 @@
-// Blood N Brickz offline cache. Build d6472ef9c3dd (v52, 10 Dec 2026), written by standalone.mjs.
+// Blood N Brickz offline cache. Build 821ceaf0baf1 (v53, 11 Dec 2026), written by standalone.mjs.
 // First visit: keeps a copy of the game. After that the game opens from the copy, with or without a network.
 // A new build ships a new sw.js; it downloads in the background and waits until the game's "New version available,
 // tap to reload" note tells it to take over (or every tab of the game is closed).
-const CACHE = "bnb-d6472ef9c3dd";
+const CACHE = "bnb-821ceaf0baf1";
 const FILES = ["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((u) =>
