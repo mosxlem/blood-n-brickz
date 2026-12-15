@@ -10,7 +10,8 @@ GitHub's free machines are shared, so their speed varies from run to run (the se
 frame against the first's 3.3 ms, with slow frames at different places each time). So each distance is driven 3 times,
 after the in-game check's 2 s warm-up, and a frame over 50 ms only counts as a stutter when one repeats at the same spot
 (within 50 m) in at least 2 of the 3 drives: a stutter of the game's own making comes at the same place every time, a
-busy machine's hiccup doesn't. One-off slow frames are listed, not judged.
+busy machine's hiccup doesn't. One-off slow frames are listed, not judged, with the memory the browser freed in them
+(a clean-up of the browser's memory shows as megabytes freed; a busy machine shows none).
 
 Passes when, at both distances, no stutter repeats, no frame's streaming takes over 50 ms in any drive (frames right
 beside one of the browser's full memory clean-ups are reported, not judged, as in the game's own draw test), and the game
@@ -22,7 +23,7 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
 HTML = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "index.html")
-ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--js-flags=--expose-gc"]
+ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--js-flags=--expose-gc", "--enable-precise-memory-info"]
 V = 35.7632            # 80 mph in m/s
 METRES = int(os.environ.get("DC_METRES", 4000))   # the in-game drive check's route length
 DRAWS = [2000, 650]
@@ -37,21 +38,22 @@ DRIVE = """async ([v, draw, metres, warm, plant]) => {
   __game.draw.set(draw); cam(0); w.primeAt(at(0)[0], at(0)[1], draw);
   for (let k = 0; k < warm; k++) { cam(0); __game.step(1, 1 / 60, null, { noRender: true }); if (k % 30 === 0) await new Promise((res) => setTimeout(res, 0)); }
   if (window.gc) window.gc();
-  const dt = 1 / 60, ms = [], km = [], stream = [], gc = [];
+  const dt = 1 / 60, ms = [], km = [], stream = [], gc = [], freed = [];
   for (let s = 0, f = 0; s < L; s += v * dt, f++) {
     cam(s); const h0 = performance.memory.usedJSHeapSize, t0 = performance.now(); __game.step(1, dt, null, { noRender: true });
     if (plant && f === plant) { const b = performance.now(); while (performance.now() - b < 60) {} } // only for proving the check (DC_PLANT)
     const e = performance.now() - t0;
-    if (h0 - performance.memory.usedJSHeapSize > 50 * 1048576) gc.push(f);  // the browser's full memory clean-up finished here
-    ms.push(e); km.push(s / 1000); stream.push(w.st.streamMs || 0);
+    const drop = h0 - performance.memory.usedJSHeapSize;
+    if (drop > 50 * 1048576) gc.push(f);  // the browser's full memory clean-up finished here
+    ms.push(e); km.push(s / 1000); stream.push(w.st.streamMs || 0); freed.push(Math.max(0, drop) / 1048576);
     if (f % 600 === 0) await new Promise((res) => setTimeout(res, 0));
   }
   const nearGc = (f) => gc.some((g) => f >= g - 6 && f <= g + 1), r1 = (x) => Math.round(x * 10) / 10;
-  const own = [], atGc = []; ms.forEach((x, f) => (nearGc(f) ? atGc : own).push({ ms: x, km: km[f], stream: stream[f] }));
+  const own = [], atGc = []; ms.forEach((x, f) => (nearGc(f) ? atGc : own).push({ ms: x, km: km[f], stream: stream[f], freed: freed[f] }));
   const srt = own.map((o) => o.ms).sort((a, b) => a - b), p99 = srt[Math.floor(srt.length * 0.99)] || 0;
   return { draw, metres: Math.round(L), frames: ms.length, maxMs: r1(srt[srt.length - 1] || 0), p99Ms: r1(p99), avgMs: r1(ms.reduce((a, b) => a + b, 0) / ms.length),
     over50: own.filter((o) => o.ms > 50).length, maxStreamMs: r1(Math.max(0, ...stream)), cleanUps: gc.length, maxMsAtCleanUp: r1(Math.max(0, ...atGc.map((o) => o.ms))),
-    over50At: own.filter((o) => o.ms > 50).map((o) => ({ ms: r1(o.ms), km: Math.round(o.km * 100) / 100, stream: r1(o.stream) })),
+    over50At: own.filter((o) => o.ms > 50).map((o) => ({ ms: r1(o.ms), km: Math.round(o.km * 100) / 100, stream: r1(o.stream), freed: r1(o.freed) })),
     slowest: own.sort((a, b) => b.ms - a.ms).slice(0, 5).map((o) => ({ ms: r1(o.ms), km: Math.round(o.km * 100) / 100, stream: r1(o.stream) })) };
 }"""
 
@@ -95,7 +97,7 @@ async def main():
                      f"{sum(r['over50'] for r in ds)} | {len(rep[d])} | {max(r['maxStreamMs'] for r in ds)} ms | {sum(r['cleanUps'] for r in ds)} ({max(r['maxMsAtCleanUp'] for r in ds)} ms) |")
     for d in DRAWS:
         for s_ in rep[d]: lines.append(f"\nRepeating stutter at {d:,} m: about {s_['km']} km, in {s_['drives']} of {DRIVES} drives")
-        one = [f"{q['ms']} ms at {q['km']} km (streaming {q['stream']} ms, drive {r['drive']})" for r in runs if r["draw"] == d for q in r["over50At"]
+        one = [f"{q['ms']} ms at {q['km']} km (streaming {q['stream']} ms, memory freed {q['freed']} MB, drive {r['drive']})" for r in runs if r["draw"] == d for q in r["over50At"]
                if not any(abs(q["km"] - s_["km"]) <= 0.05 for s_ in rep[d])]
         if one: lines.append(f"\nOne-off slow frames at {d:,} m (the shared machine, not judged): " + ", ".join(one[:8]))
     for r in streamBad: lines.append(f"\nStreaming took {r['maxStreamMs']} ms in a frame at {r['draw']:,} m (drive {r['drive']})")
