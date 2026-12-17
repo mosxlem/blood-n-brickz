@@ -1,4 +1,4 @@
-Blood N Brickz v74 (17 Dec 2026), standalone edition
+Blood N Brickz v75 (17 Dec 2026), standalone edition
 
 PLAY ON A PC
   Double-click index.html. It opens in your browser and runs with no internet and no Claude.
