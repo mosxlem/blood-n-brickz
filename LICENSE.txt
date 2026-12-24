@@ -1,0 +1,28 @@
+BLOOD N BRICKZ
+Copyright (c) 2026 Mo (mosxlem on GitHub). All rights reserved.
+
+You may open and play this game on the website where its owner has put it.
+
+Nothing else is allowed without the owner's written permission. In particular you may not:
+  - copy, download, re-upload or share the game or any part of its code, art, sound, text or design
+  - change it, or make another game or product from it
+  - sell it, rent it, or put it on another website, store or app
+  - use its name or logo
+  - use it to train, test or build an AI system
+
+That this code can be seen on GitHub, or in a web browser, doesn't give anyone a licence to use it. GitHub's own terms let its users
+view and fork a public repository on GitHub, and nothing more.
+
+PARTS THAT BELONG TO OTHERS, under their own licences, which this notice doesn't change:
+  - three.js: MIT licence, https://github.com/mrdoob/three.js/blob/dev/LICENSE
+  - Firebase JavaScript SDK: Apache License 2.0, https://github.com/firebase/firebase-js-sdk/blob/main/LICENSE
+  - Street data: contains OS data (c) Crown copyright and database right 2026, Open Government Licence v3.0,
+    https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  - Map data (c) OpenStreetMap contributors, Open Database Licence, https://www.openstreetmap.org/copyright
+    The game's street data is available under that licence on request.
+  - Ground heights: contains Environment Agency LIDAR data (c) Environment Agency copyright and/or database right,
+    Open Government Licence v3.0
+
+Blood N Brickz is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
+
+To ask for permission: open an issue at https://github.com/mosxlem/blood-n-brickz/issues

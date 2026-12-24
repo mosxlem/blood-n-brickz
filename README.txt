@@ -1,4 +1,7 @@
 Blood N Brickz v88 (24 Dec 2026), standalone edition
+Copyright (c) 2026 Mo. All rights reserved: see LICENSE.txt
+
+THE STEPS BELOW are for the owner, and for anyone the owner has given a copy to.
 
 PLAY ON A PC
   Double-click index.html. It opens in your browser and runs with no internet and no Claude.
