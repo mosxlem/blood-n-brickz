@@ -23,6 +23,4 @@ PARTS THAT BELONG TO OTHERS, under their own licences, which this notice doesn't
   - Ground heights: contains Environment Agency LIDAR data (c) Environment Agency copyright and/or database right,
     Open Government Licence v3.0
 
-Blood N Brickz is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
-
 To ask for permission: open an issue at https://github.com/mosxlem/blood-n-brickz/issues
