@@ -1,4 +1,4 @@
-Blood N Brickz v159.2 (1 Jan 2027), standalone edition
+Blood N Brickz v159.3 (1 Jan 2027), standalone edition
 Copyright (c) 2026 Mo. All rights reserved: see LICENSE.txt
 
 THE STEPS BELOW are for the owner, and for anyone the owner has given a copy to.
